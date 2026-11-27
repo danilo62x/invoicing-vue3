@@ -1,0 +1,89 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   CSS de impressão — tela `/app/faturas/:id`.
+
+   Em papel some tudo que é navegação (`.no-print`: sidebar, header, rodapé,
+   toasts, botões de ação) e sobra só o documento (`.print-document`). Fica em
+   arquivo próprio de propósito: `app.css` é compartilhado byte a byte com os
+   demais templates do monorepo e não deve ser tocado.
+   ──────────────────────────────────────────────────────────────────────────── */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  /* Sempre imprime no claro, mesmo com o tema escuro ativo. */
+  :root,
+  :root.dark {
+    --tx-body-bg: #ffffff;
+    --tx-card-bg: #ffffff;
+    --tx-header-bg: #ffffff;
+    --tx-sidebar-bg: #ffffff;
+    --tx-border: #d0d5dd;
+    --tx-border-subtle: #e4e7ec;
+    --tx-text: #1d2939;
+    --tx-text-heading: #101828;
+    --tx-text-muted: #475467;
+  }
+
+  html,
+  body,
+  #app {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  /* Elementos marcados como navegação simplesmente não vão para o papel. */
+  .no-print {
+    display: none !important;
+  }
+
+  /* O shell do app deixa de ser uma viewport com rolagem própria. */
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .app-scroll {
+    overflow: visible !important;
+  }
+  .app-shell main {
+    padding: 0 !important;
+  }
+  .app-shell main > div {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* O documento ocupa a folha inteira, sem cartão nem sombra. */
+  .print-document {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .print-document table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .print-document tr,
+  .print-document img {
+    break-inside: avoid;
+  }
+  .print-only {
+    display: block !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Blocos que só existem na versão impressa. */
+.print-only {
+  display: none;
+}
